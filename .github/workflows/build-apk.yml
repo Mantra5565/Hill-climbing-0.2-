@@ -39,7 +39,9 @@ jobs:
         run: npm run build
 
       - name: Create Android project
-        run: npx cap add android
+  run: |
+    npx cap add android || true
+    npx cap sync android
 
       - name: Sync Android project
         run: npx cap sync android
